@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background-color: rgb(199 210 254);
+  }
+}
+
+@layer utilities {
+  /* Thanh cuộn mảnh cho board / danh sách */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(203 213 225) transparent;
+  }
+}

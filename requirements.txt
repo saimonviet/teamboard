@@ -1,0 +1,25 @@
+# ===== Web framework =====
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+
+# ===== Database / ORM / Migration =====
+SQLAlchemy==2.0.36
+alembic==1.14.0
+asyncpg==0.30.0          # driver async cho PostgreSQL
+aiosqlite==0.20.0        # driver async cho SQLite (môi trường dev/test)
+
+# ===== Validation / cấu hình =====
+pydantic==2.10.3
+pydantic-settings==2.6.1
+email-validator==2.2.0
+
+# ===== Bảo mật (dùng từ giai đoạn xác thực) =====
+PyJWT==2.10.1
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1            # ghim 4.0.1 vì passlib 1.7.4 chưa tương thích tốt bcrypt>=4.1
+
+# ===== Kiểm thử =====
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.1

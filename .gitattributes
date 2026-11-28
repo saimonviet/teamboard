@@ -1,0 +1,7 @@
+# Lưu mọi file văn bản với ký tự xuống dòng LF trong repo (tránh diff rác giữa Windows và macOS/Linux)
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

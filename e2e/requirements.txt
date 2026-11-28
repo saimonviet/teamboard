@@ -1,0 +1,2 @@
+# Chỉ dùng cho kiểm thử E2E giao diện (không cần để chạy ứng dụng)
+playwright==1.65.2
