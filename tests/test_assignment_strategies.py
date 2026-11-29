@@ -5,7 +5,7 @@ from typing import ClassVar
 import pytest
 
 from app.core.exceptions import BusinessRuleError
-from app.patterns.strategy.assignment import (
+from app.model.patterns.strategy.assignment import (
     AssignmentAdvisor,
     AssignmentContext,
     AssignmentStrategy,

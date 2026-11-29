@@ -4,7 +4,7 @@ Kéo thả / đổi trạng thái đi qua CommandHistory (Invoker) để hoàn t
 from fastapi import APIRouter, status
 
 from app.controllers.dependencies import CommandHistoryDep, CurrentUser, GuardedTaskServiceDep
-from app.patterns.command import MoveTaskCommand
+from app.model.patterns.command import MoveTaskCommand
 from app.views.comment import CommentCreate, CommentRead
 from app.views.task import (
     BoardView,

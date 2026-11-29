@@ -20,7 +20,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def _enum(name: str, *values: str) -> sa.Enum:
-    """Enum lưu dạng VARCHAR(32), khớp với app.models.enums.str_enum."""
+    """Enum lưu dạng VARCHAR(32), khớp với app.model.entities.enums.str_enum."""
     return sa.Enum(*values, name=name, native_enum=False, length=32)
 
 

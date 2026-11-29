@@ -3,9 +3,9 @@
 from collections import defaultdict
 from collections.abc import Sequence
 
-from app.models import Board, Task
-from app.patterns.composite import TaskComponent
-from app.patterns.state import TaskLifecycle
+from app.model.entities import Board, Task
+from app.model.patterns.composite import TaskComponent
+from app.model.patterns.state import TaskLifecycle
 from app.views.task import BoardColumnView, BoardView, TaskCard, TaskDetail, TaskNode
 from app.views.user import UserPublic
 

@@ -58,7 +58,7 @@ Hệ thống theo mô hình **MVC kèm tầng Service** (MVC + Service):
 
 | Thành phần | Vị trí | Vai trò |
 |---|---|---|
-| **Model** | `app/models/` + `app/services/`, `app/repositories/`, `app/patterns/`, `app/events/` | Entity SQLAlchemy, nghiệp vụ (Service), truy cập DB (Repository), 9 Design Pattern, domain event |
+| **Model** | `app/model/` — gồm `entities/`, `services/`, `repositories/`, `patterns/`, `events/` | Entity SQLAlchemy, nghiệp vụ (Service), truy cập DB (Repository), 9 Design Pattern, domain event |
 | **View** | `app/views/` (+ giao diện React trong `frontend/`) | Schema Pydantic định dạng dữ liệu vào / ra và presenter dựng view model; React hiển thị các View này cho người dùng |
 | **Controller** | `app/controllers/*_controller.py` | Endpoint FastAPI: nhận request, gọi Model qua Dependency Injection, trả View |
 
@@ -70,10 +70,10 @@ flowchart TB
     UI["<b>Giao diện React</b> — frontend/<br/>Board, Chi tiết task, Thống kê, Thông báo"]
     C["<b>CONTROLLER</b> — app/controllers/<br/>*_controller.py (REST), realtime_controller.py (WebSocket)<br/>dependencies.py lắp ráp Service qua DI"]
     V["<b>VIEW</b> — app/views/<br/>Schema Pydantic request / response<br/>task_presenter.py dựng view model"]
-    PX["<b>MODEL</b> — Proxy kiểm tra quyền<br/>app/patterns/proxy/"]
-    SV["<b>MODEL</b> — Services + ProjectFacade<br/>app/services/ · dùng Factory, Composite, State, Command, Strategy"]
-    BUS["<b>MODEL</b> — EventBus + handlers<br/>app/events/ · thông báo, nhật ký"]
-    RP["<b>MODEL</b> — Repositories + UnitOfWork<br/>app/repositories/ → Entity app/models/"]
+    PX["<b>MODEL</b> — Proxy kiểm tra quyền<br/>app/model/patterns/proxy/"]
+    SV["<b>MODEL</b> — Services + ProjectFacade<br/>app/model/services/ · dùng Factory, Composite, State, Command, Strategy"]
+    BUS["<b>MODEL</b> — EventBus + handlers<br/>app/model/events/ · thông báo, nhật ký"]
+    RP["<b>MODEL</b> — Repositories + UnitOfWork<br/>app/model/repositories/ → Entity app/model/entities/"]
     DB[("PostgreSQL / SQLite")]
 
     UI -->|"HTTP JSON / WebSocket (JWT)"| C
@@ -106,21 +106,23 @@ KTPM/
 │   ├── controllers/             # CONTROLLER: *_controller.py (REST + WebSocket), dependencies.py (DI),
 │   │                            #   router.py, error_handlers.py
 │   ├── views/                   # VIEW: schema Pydantic (request / response) + task_presenter.py
-│   ├── models/                  # MODEL: SQLAlchemy entities + enums
-│   ├── services/                # MODEL – nghiệp vụ: auth, project, task, notification, statistics,
-│   │                            #   assignment, deadline_reminder
-│   ├── repositories/            # MODEL – truy cập DB: Repository từng entity + UnitOfWork + thống kê
-│   ├── events/                  # MODEL – domain events, handlers (thông báo, nhật ký), lắp ráp EventBus
-│   ├── patterns/
-│   │   ├── observer/            # EventBus
-│   │   ├── state/               # TaskLifecycle + 4 State
-│   │   ├── composite/           # TaskComponent, TaskLeaf, TaskComposite
-│   │   ├── command/             # MoveTaskCommand, CommandHistory
-│   │   ├── strategy/            # Kênh thông báo, thống kê, gợi ý phân công
-│   │   ├── factory/             # TaskFactory + Creator theo loại
-│   │   ├── proxy/               # Bảng quyền, ProjectAccessProxy, TaskAccessProxy...
-│   │   └── facade/              # ProjectFacade
-│   └── core/                    # config, database, security, exceptions, connection_manager
+│   ├── model/                   # MODEL
+│   │   ├── entities/            #   SQLAlchemy entities + enums
+│   │   ├── services/            #   nghiệp vụ: auth, project, task, notification, statistics,
+│   │   │                        #     assignment, deadline_reminder
+│   │   ├── repositories/        #   truy cập DB: Repository từng entity + UnitOfWork + thống kê
+│   │   ├── events/              #   domain events, handlers (thông báo, nhật ký), lắp ráp EventBus
+│   │   └── patterns/
+│   │       ├── observer/        #   EventBus
+│   │       ├── state/           #   TaskLifecycle + 4 State
+│   │       ├── composite/       #   TaskComponent, TaskLeaf, TaskComposite
+│   │       ├── command/         #   MoveTaskCommand, CommandHistory
+│   │       ├── strategy/        #   Kênh thông báo, thống kê, gợi ý phân công
+│   │       ├── factory/         #   TaskFactory + Creator theo loại
+│   │       ├── proxy/           #   Bảng quyền, ProjectAccessProxy, TaskAccessProxy...
+│   │       └── facade/          #   ProjectFacade
+│   └── core/                    # Hạ tầng dùng chung: config, database, security, exceptions,
+│                                #   connection_manager
 ├── alembic/                     # Migration (async, chạy trên cả SQLite và PostgreSQL)
 ├── tests/                       # 220 test pytest
 ├── frontend/                    # React + Tailwind + dnd-kit + Recharts (Vite)

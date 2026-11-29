@@ -6,8 +6,8 @@ from typing import Any
 
 from app.core.config import Settings
 from app.core.connection_manager import ConnectionManager
-from app.models import NotificationType
-from app.patterns.strategy import (
+from app.model.entities import NotificationType
+from app.model.patterns.strategy import (
     ConsoleEmailChannel,
     InAppChannel,
     NotificationChannel,

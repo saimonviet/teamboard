@@ -6,12 +6,12 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Board, BoardColumn, Project, ProjectMember, ProjectRole, TaskStatus, User
-from app.patterns.facade import DEFAULT_COLUMNS, ProjectFacade
-from app.repositories.board_repository import BoardRepository
-from app.repositories.member_repository import ProjectMemberRepository
-from app.repositories.project_repository import ProjectRepository
-from app.repositories.unit_of_work import UnitOfWork
+from app.model.entities import Board, BoardColumn, Project, ProjectMember, ProjectRole, TaskStatus, User
+from app.model.patterns.facade import DEFAULT_COLUMNS, ProjectFacade
+from app.model.repositories.board_repository import BoardRepository
+from app.model.repositories.member_repository import ProjectMemberRepository
+from app.model.repositories.project_repository import ProjectRepository
+from app.model.repositories.unit_of_work import UnitOfWork
 from app.views.project import ProjectCreate
 
 

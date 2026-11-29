@@ -12,9 +12,9 @@ from app.controllers.router import api_router
 from app.core.config import get_settings
 from app.core.connection_manager import ConnectionManager
 from app.core.database import SessionLocal, engine
-from app.events.setup import build_event_bus
-from app.patterns.command import CommandHistoryRegistry
-from app.services.deadline_reminder import DeadlineReminderScheduler
+from app.model.events.setup import build_event_bus
+from app.model.patterns.command import CommandHistoryRegistry
+from app.model.services.deadline_reminder import DeadlineReminderScheduler
 
 
 @asynccontextmanager

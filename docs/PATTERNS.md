@@ -44,10 +44,10 @@ Mỗi mục gồm: vai trò các lớp, sơ đồ lớp (Mermaid), lý do chọn
 
 | Vai trò | Lớp | Vị trí |
 |---|---|---|
-| Repository tổng quát | `BaseRepository[ModelT]` | `app/repositories/base.py` |
-| Repository cụ thể | `UserRepository`, `ProjectRepository`, `ProjectMemberRepository`, `BoardRepository`, `TaskRepository`, `CommentRepository`, `NotificationRepository`, `ActivityLogRepository` | `app/repositories/*.py` |
-| Truy vấn tổng hợp | `StatisticsRepository` | `app/repositories/statistics_repository.py` |
-| Ranh giới transaction | `UnitOfWork` | `app/repositories/unit_of_work.py` |
+| Repository tổng quát | `BaseRepository[ModelT]` | `app/model/repositories/base.py` |
+| Repository cụ thể | `UserRepository`, `ProjectRepository`, `ProjectMemberRepository`, `BoardRepository`, `TaskRepository`, `CommentRepository`, `NotificationRepository`, `ActivityLogRepository` | `app/model/repositories/*.py` |
+| Truy vấn tổng hợp | `StatisticsRepository` | `app/model/repositories/statistics_repository.py` |
+| Ranh giới transaction | `UnitOfWork` | `app/model/repositories/unit_of_work.py` |
 
 ```mermaid
 classDiagram
@@ -102,7 +102,7 @@ classDiagram
 
 | Vai trò | Lớp | Vị trí |
 |---|---|---|
-| Facade | `ProjectFacade` | `app/patterns/facade/project_facade.py` |
+| Facade | `ProjectFacade` | `app/model/patterns/facade/project_facade.py` |
 | Hệ thống con | `ProjectRepository`, `ProjectMemberRepository`, `BoardRepository`, `UnitOfWork`, `EventBus` | |
 | Client | Controller `POST /api/projects` | `app/controllers/project_controller.py` |
 
@@ -151,9 +151,9 @@ classDiagram
 
 | Vai trò | Lớp | Vị trí |
 |---|---|---|
-| Subject | `AbstractProjectService`, `AbstractTaskService` | `app/services/project_service.py`, `task_service.py` |
+| Subject | `AbstractProjectService`, `AbstractTaskService` | `app/model/services/project_service.py`, `task_service.py` |
 | RealSubject | `ProjectService`, `TaskService` | như trên |
-| Proxy | `ProjectAccessProxy`, `TaskAccessProxy` (và `StatisticsAccessProxy`, `AssignmentAccessProxy`) | `app/patterns/proxy/` |
+| Proxy | `ProjectAccessProxy`, `TaskAccessProxy` (và `StatisticsAccessProxy`, `AssignmentAccessProxy`) | `app/model/patterns/proxy/` |
 | Logic kiểm tra dùng chung | `ProjectAccessChecker` + bảng `ROLE_PERMISSIONS` | `access_checker.py`, `permissions.py` |
 
 ```mermaid
@@ -206,7 +206,7 @@ classDiagram
     TaskController --> AbstractTaskService : DI trả về Proxy
 ```
 
-Bảng quyền (`app/patterns/proxy/permissions.py`):
+Bảng quyền (`app/model/patterns/proxy/permissions.py`):
 
 | Quyền | Owner | Manager | Member |
 |---|:-:|:-:|:-:|
@@ -227,10 +227,10 @@ Bảng quyền (`app/patterns/proxy/permissions.py`):
 
 | Vai trò | Lớp | Vị trí |
 |---|---|---|
-| Factory | `TaskFactory` | `app/patterns/factory/task_factory.py` |
+| Factory | `TaskFactory` | `app/model/patterns/factory/task_factory.py` |
 | Creator trừu tượng | `TaskCreator` | như trên |
 | Concrete Creator | `FeatureTaskCreator`, `BugTaskCreator`, `StoryTaskCreator` | như trên |
-| Sản phẩm | `Task` (entity) | `app/models/task.py` |
+| Sản phẩm | `Task` (entity) | `app/model/entities/task.py` |
 
 ```mermaid
 classDiagram
@@ -287,7 +287,7 @@ classDiagram
 
 | Vai trò | Lớp | Vị trí |
 |---|---|---|
-| Component | `TaskComponent` | `app/patterns/composite/task_component.py` |
+| Component | `TaskComponent` | `app/model/patterns/composite/task_component.py` |
 | Leaf | `TaskLeaf` | như trên |
 | Composite | `TaskComposite` | như trên |
 | Dựng cây | `build_task_forest(tasks)` | như trên |
@@ -333,7 +333,7 @@ classDiagram
 
 | Vai trò | Lớp | Vị trí |
 |---|---|---|
-| Context | `TaskLifecycle` | `app/patterns/state/task_state.py` |
+| Context | `TaskLifecycle` | `app/model/patterns/state/task_state.py` |
 | State trừu tượng | `TaskState` | như trên |
 | Concrete State | `TodoState`, `InProgressState`, `ReviewState`, `DoneState` | như trên |
 
@@ -406,9 +406,9 @@ stateDiagram-v2
 
 | Vai trò | Lớp | Vị trí |
 |---|---|---|
-| Command | `TaskCommand` | `app/patterns/command/base.py` |
+| Command | `TaskCommand` | `app/model/patterns/command/base.py` |
 | Concrete Command | `MoveTaskCommand` | `move_task_command.py` |
-| Receiver | `AbstractTaskService` (thực tế: `TaskAccessProxy` → `TaskService`) | `app/services/task_service.py` |
+| Receiver | `AbstractTaskService` (thực tế: `TaskAccessProxy` → `TaskService`) | `app/model/services/task_service.py` |
 | Invoker | `CommandHistory` (mỗi người dùng một bản), `CommandHistoryRegistry` | `history.py` |
 | Client | Controller `POST /tasks/{id}/move`, `/status`, `/commands/undo`, `/commands/redo` | `app/controllers/task_controller.py`, `command_controller.py` |
 
@@ -481,12 +481,12 @@ Quy tắc của `CommandHistory`:
 
 | Vai trò | Lớp | Vị trí |
 |---|---|---|
-| Subject | `EventBus` | `app/patterns/observer/event_bus.py` |
-| Event | `DomainEvent` và các lớp con | `app/events/domain_events.py` |
-| Observer | `NotificationHandler`, `ActivityLogHandler` | `app/events/handlers/` |
-| Publisher | `TaskService`, `ProjectService`, `ProjectFacade`, `DeadlineReminderService` | `app/services/` |
-| Tác vụ nền nhắc hạn | `DeadlineReminderScheduler` | `app/services/deadline_reminder.py` |
-| Lắp ráp | `build_event_bus()` | `app/events/setup.py` |
+| Subject | `EventBus` | `app/model/patterns/observer/event_bus.py` |
+| Event | `DomainEvent` và các lớp con | `app/model/events/domain_events.py` |
+| Observer | `NotificationHandler`, `ActivityLogHandler` | `app/model/events/handlers/` |
+| Publisher | `TaskService`, `ProjectService`, `ProjectFacade`, `DeadlineReminderService` | `app/model/services/` |
+| Tác vụ nền nhắc hạn | `DeadlineReminderScheduler` | `app/model/services/deadline_reminder.py` |
+| Lắp ráp | `build_event_bus()` | `app/model/events/setup.py` |
 
 ```mermaid
 classDiagram

@@ -6,15 +6,15 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.events.domain_events import (
+from app.model.events.domain_events import (
     CommentAdded,
     MemberAdded,
     TaskAssigned,
     TaskCreated,
     TaskStatusChanged,
 )
-from app.events.handlers import ActivityLogHandler, NotificationHandler
-from app.models import (
+from app.model.events.handlers import ActivityLogHandler, NotificationHandler
+from app.model.entities import (
     ActivityLog,
     Notification,
     NotificationType,
@@ -25,8 +25,8 @@ from app.models import (
     TaskType,
     User,
 )
-from app.patterns.observer import EventBus
-from app.patterns.strategy import NotificationChannel, NotificationDispatcher, NotificationMessage
+from app.model.patterns.observer import EventBus
+from app.model.patterns.strategy import NotificationChannel, NotificationDispatcher, NotificationMessage
 
 
 class RecordingChannel(NotificationChannel):

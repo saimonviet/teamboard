@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, status
 from fastapi.security import OAuth2PasswordRequestForm
 
 from app.controllers.dependencies import AuthServiceDep, CurrentUser
-from app.models import User
+from app.model.entities import User
 from app.views.auth import LoginRequest, TokenResponse, UserRegister
 from app.views.user import UserRead
 

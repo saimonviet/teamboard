@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Query, status
 
 from app.controllers.dependencies import CurrentUser, GuardedProjectServiceDep, ProjectFacadeDep, ProjectServiceDep
-from app.models import ActivityLog, Project, ProjectMember
+from app.model.entities import ActivityLog, Project, ProjectMember
 from app.views.notification import ActivityRead
 from app.views.project import (
     MemberAdd,

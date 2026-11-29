@@ -5,8 +5,8 @@ from typing import Any, ClassVar
 import pytest
 
 from app.core.exceptions import BusinessRuleError
-from app.models import Task, TaskPriority, TaskStatus, TaskType
-from app.patterns.factory import StoryTaskCreator, TaskCreator, TaskFactory
+from app.model.entities import Task, TaskPriority, TaskStatus, TaskType
+from app.model.patterns.factory import StoryTaskCreator, TaskCreator, TaskFactory
 from app.views.task import TaskCreate
 
 CTX: dict[str, Any] = {"project_id": 1, "column_id": 10, "creator_id": 7, "position": 3}

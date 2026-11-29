@@ -3,7 +3,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from app.models import TaskPriority, TaskStatus, TaskType
+from app.model.entities import TaskPriority, TaskStatus, TaskType
 from app.views.user import UserPublic
 
 

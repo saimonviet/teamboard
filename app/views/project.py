@@ -3,7 +3,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
-from app.models import ProjectMember, ProjectRole, TaskStatus
+from app.model.entities import ProjectMember, ProjectRole, TaskStatus
 from app.views.user import UserPublic
 
 

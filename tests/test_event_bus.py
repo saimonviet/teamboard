@@ -4,15 +4,15 @@ import logging
 
 import pytest
 
-from app.events.domain_events import (
+from app.model.events.domain_events import (
     CommentAdded,
     DomainEvent,
     TaskAssigned,
     TaskCreated,
     TaskStatusChanged,
 )
-from app.models import TaskStatus, TaskType
-from app.patterns.observer import EventBus
+from app.model.entities import TaskStatus, TaskType
+from app.model.patterns.observer import EventBus
 
 
 def _created(task_id: int = 1) -> TaskCreated:

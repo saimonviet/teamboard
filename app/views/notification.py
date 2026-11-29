@@ -3,7 +3,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
-from app.models import NotificationType
+from app.model.entities import NotificationType
 from app.views.user import UserPublic
 
 

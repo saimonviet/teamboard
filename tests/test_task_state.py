@@ -3,8 +3,8 @@
 import pytest
 
 from app.core.exceptions import InvalidTransitionError
-from app.models import Task, TaskStatus
-from app.patterns.state import (
+from app.model.entities import Task, TaskStatus
+from app.model.patterns.state import (
     DoneState,
     InProgressState,
     ReviewState,

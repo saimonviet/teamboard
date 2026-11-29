@@ -17,37 +17,37 @@ from app.core.config import Settings, get_settings
 from app.core.connection_manager import ConnectionManager
 from app.core.database import get_db
 from app.core.exceptions import AuthenticationError
-from app.models import User
-from app.models.base import utc_now
-from app.patterns.command import CommandHistory, CommandHistoryRegistry
-from app.patterns.facade.project_facade import ProjectFacade
-from app.patterns.factory import TaskFactory, default_task_factory
-from app.patterns.observer import EventBus
-from app.patterns.proxy import (
+from app.model.entities import User
+from app.model.entities.base import utc_now
+from app.model.patterns.command import CommandHistory, CommandHistoryRegistry
+from app.model.patterns.facade.project_facade import ProjectFacade
+from app.model.patterns.factory import TaskFactory, default_task_factory
+from app.model.patterns.observer import EventBus
+from app.model.patterns.proxy import (
     AssignmentAccessProxy,
     ProjectAccessChecker,
     ProjectAccessProxy,
     StatisticsAccessProxy,
     TaskAccessProxy,
 )
-from app.patterns.strategy.assignment import AssignmentAdvisor, default_assignment_advisor
-from app.patterns.strategy.statistics import StatisticsCalculator, default_statistics_calculator
-from app.repositories.activity_log_repository import ActivityLogRepository
-from app.repositories.board_repository import BoardRepository
-from app.repositories.comment_repository import CommentRepository
-from app.repositories.member_repository import ProjectMemberRepository
-from app.repositories.notification_repository import NotificationRepository
-from app.repositories.project_repository import ProjectRepository
-from app.repositories.statistics_repository import StatisticsRepository
-from app.repositories.task_repository import TaskRepository
-from app.repositories.unit_of_work import UnitOfWork
-from app.repositories.user_repository import UserRepository
-from app.services.assignment_service import AbstractAssignmentService, AssignmentService
-from app.services.auth_service import AuthService
-from app.services.statistics_service import AbstractStatisticsService, StatisticsService
-from app.services.notification_service import NotificationService
-from app.services.project_service import AbstractProjectService, ProjectService
-from app.services.task_service import AbstractTaskService, TaskService
+from app.model.patterns.strategy.assignment import AssignmentAdvisor, default_assignment_advisor
+from app.model.patterns.strategy.statistics import StatisticsCalculator, default_statistics_calculator
+from app.model.repositories.activity_log_repository import ActivityLogRepository
+from app.model.repositories.board_repository import BoardRepository
+from app.model.repositories.comment_repository import CommentRepository
+from app.model.repositories.member_repository import ProjectMemberRepository
+from app.model.repositories.notification_repository import NotificationRepository
+from app.model.repositories.project_repository import ProjectRepository
+from app.model.repositories.statistics_repository import StatisticsRepository
+from app.model.repositories.task_repository import TaskRepository
+from app.model.repositories.unit_of_work import UnitOfWork
+from app.model.repositories.user_repository import UserRepository
+from app.model.services.assignment_service import AbstractAssignmentService, AssignmentService
+from app.model.services.auth_service import AuthService
+from app.model.services.statistics_service import AbstractStatisticsService, StatisticsService
+from app.model.services.notification_service import NotificationService
+from app.model.services.project_service import AbstractProjectService, ProjectService
+from app.model.services.task_service import AbstractTaskService, TaskService
 
 DbSession = Annotated[AsyncSession, Depends(get_db)]
 AppSettings = Annotated[Settings, Depends(get_settings)]

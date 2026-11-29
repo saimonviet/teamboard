@@ -8,7 +8,7 @@ from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
 from sqlalchemy import create_engine, inspect
 
-from app.models import Base
+from app.model.entities import Base
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 

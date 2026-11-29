@@ -7,7 +7,7 @@ import pytest
 from fastapi import FastAPI
 from httpx import AsyncClient
 
-from app.events.domain_events import TaskCreated
+from app.model.events.domain_events import TaskCreated
 from tests.conftest import AuthUser, RegisterUser
 
 

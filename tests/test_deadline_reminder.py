@@ -8,8 +8,8 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.events.handlers import ActivityLogHandler, NotificationHandler
-from app.models import (
+from app.model.events.handlers import ActivityLogHandler, NotificationHandler
+from app.model.entities import (
     ActivityLog,
     Notification,
     NotificationType,
@@ -20,17 +20,17 @@ from app.models import (
     TaskStatus,
     User,
 )
-from app.patterns.factory import TaskFactory
-from app.patterns.observer import EventBus
-from app.patterns.strategy import ConsoleEmailChannel, NotificationChannel, NotificationDispatcher, NotificationMessage
-from app.repositories.board_repository import BoardRepository
-from app.repositories.comment_repository import CommentRepository
-from app.repositories.member_repository import ProjectMemberRepository
-from app.repositories.task_repository import TaskRepository
-from app.repositories.unit_of_work import UnitOfWork
+from app.model.patterns.factory import TaskFactory
+from app.model.patterns.observer import EventBus
+from app.model.patterns.strategy import ConsoleEmailChannel, NotificationChannel, NotificationDispatcher, NotificationMessage
+from app.model.repositories.board_repository import BoardRepository
+from app.model.repositories.comment_repository import CommentRepository
+from app.model.repositories.member_repository import ProjectMemberRepository
+from app.model.repositories.task_repository import TaskRepository
+from app.model.repositories.unit_of_work import UnitOfWork
 from app.views.task import TaskUpdate
-from app.services.deadline_reminder import DeadlineReminderScheduler, DeadlineReminderService
-from app.services.task_service import TaskService
+from app.model.services.deadline_reminder import DeadlineReminderScheduler, DeadlineReminderService
+from app.model.services.task_service import TaskService
 
 NOW = datetime(2026, 5, 20, 9, 0, tzinfo=timezone.utc)
 

@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 from app.core.config import get_settings
-from app.models import Base  # import gói models để metadata có đủ bảng
+from app.model.entities import Base  # import gói models để metadata có đủ bảng
 
 config = context.config
 

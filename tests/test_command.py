@@ -5,11 +5,11 @@ from typing import Any, NoReturn
 import pytest
 
 from app.core.exceptions import InvalidTransitionError, NotFoundError, NothingToUndoError
-from app.models import Task, TaskStatus
-from app.patterns.command import CommandHistory, CommandHistoryRegistry, MoveTaskCommand
-from app.patterns.state import TaskLifecycle
+from app.model.entities import Task, TaskStatus
+from app.model.patterns.command import CommandHistory, CommandHistoryRegistry, MoveTaskCommand
+from app.model.patterns.state import TaskLifecycle
 from app.views.task import TaskMove, TaskMoveResult
-from app.services.task_service import AbstractTaskService
+from app.model.services.task_service import AbstractTaskService
 
 TODO, DOING, REVIEW, DONE = 1, 2, 3, 4  # column_id
 COLUMN_STATUS = {

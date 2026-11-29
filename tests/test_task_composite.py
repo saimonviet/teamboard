@@ -2,8 +2,8 @@
 
 import pytest
 
-from app.models import Task, TaskStatus
-from app.patterns.composite import TaskComponent, TaskComposite, TaskLeaf, build_task_forest
+from app.model.entities import Task, TaskStatus
+from app.model.patterns.composite import TaskComponent, TaskComposite, TaskLeaf, build_task_forest
 
 D, P, T = TaskStatus.DONE, TaskStatus.IN_PROGRESS, TaskStatus.TODO
 

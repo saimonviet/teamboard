@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import BusinessRuleError
-from app.models import (
+from app.model.entities import (
     Project,
     ProjectMember,
     ProjectRole,
@@ -17,14 +17,14 @@ from app.models import (
     TaskType,
     User,
 )
-from app.patterns.strategy.assignment import AssignmentContext, Candidate, LeastBusyStrategy, RoundRobinStrategy
-from app.patterns.strategy.statistics import (
+from app.model.patterns.strategy.assignment import AssignmentContext, Candidate, LeastBusyStrategy, RoundRobinStrategy
+from app.model.patterns.strategy.statistics import (
     StatisticsCalculator,
     StatisticsContext,
     StatisticStrategy,
     StatusDistributionStrategy,
 )
-from app.repositories.statistics_repository import StatisticsRepository
+from app.model.repositories.statistics_repository import StatisticsRepository
 from app.views.statistics import ChartData, SeriesDef
 
 UTC = timezone.utc
@@ -235,7 +235,7 @@ async def test_calculator_unknown_key_and_extension() -> None:
 
 
 def test_naive_dates_from_sqlite_are_handled() -> None:
-    from app.repositories.statistics_repository import _to_date
+    from app.model.repositories.statistics_repository import _to_date
 
     assert _to_date("2026-03-09") == date(2026, 3, 9)
     assert _to_date(date(2026, 3, 9)) == date(2026, 3, 9)

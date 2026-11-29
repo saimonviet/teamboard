@@ -9,15 +9,15 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import NotFoundError, PermissionDeniedError
-from app.models import Project, ProjectMember, ProjectRole, User
-from app.patterns.facade import ProjectFacade
-from app.patterns.proxy import ProjectAccessProxy, ProjectPermission, has_permission
-from app.repositories.board_repository import BoardRepository
-from app.repositories.member_repository import ProjectMemberRepository
-from app.repositories.project_repository import ProjectRepository
-from app.repositories.unit_of_work import UnitOfWork
+from app.model.entities import Project, ProjectMember, ProjectRole, User
+from app.model.patterns.facade import ProjectFacade
+from app.model.patterns.proxy import ProjectAccessProxy, ProjectPermission, has_permission
+from app.model.repositories.board_repository import BoardRepository
+from app.model.repositories.member_repository import ProjectMemberRepository
+from app.model.repositories.project_repository import ProjectRepository
+from app.model.repositories.unit_of_work import UnitOfWork
 from app.views.project import MemberAdd, MemberRoleUpdate, ProjectCreate, ProjectUpdate
-from app.services.project_service import AbstractProjectService
+from app.model.services.project_service import AbstractProjectService
 
 
 class SpyProjectService(AbstractProjectService):

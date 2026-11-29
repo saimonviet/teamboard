@@ -13,7 +13,7 @@ from sqlalchemy import create_engine
 from starlette.websockets import WebSocketDisconnect
 
 from app.core.database import build_engine, build_session_factory
-from app.models import Base
+from app.model.entities import Base
 from tests.conftest import make_test_app
 
 
