@@ -16,7 +16,7 @@ from app.repositories.board_repository import BoardRepository
 from app.repositories.member_repository import ProjectMemberRepository
 from app.repositories.project_repository import ProjectRepository
 from app.repositories.unit_of_work import UnitOfWork
-from app.schemas.project import MemberAdd, MemberRoleUpdate, ProjectCreate, ProjectUpdate
+from app.views.project import MemberAdd, MemberRoleUpdate, ProjectCreate, ProjectUpdate
 from app.services.project_service import AbstractProjectService
 
 

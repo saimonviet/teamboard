@@ -3,8 +3,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel
 
-from app.schemas.task import TaskDetail
-from app.schemas.user import UserPublic
+from app.views.task import TaskDetail
+from app.views.user import UserPublic
 
 # segmented_bar: một thanh chia đoạn (phần-của-tổng, <= 6 phần) — thay cho biểu đồ tròn
 # meter_list: mỗi hàng một tỉ lệ so với tổng của chính hàng đó

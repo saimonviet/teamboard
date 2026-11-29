@@ -7,7 +7,7 @@ import pytest
 from app.core.exceptions import BusinessRuleError
 from app.models import Task, TaskPriority, TaskStatus, TaskType
 from app.patterns.factory import StoryTaskCreator, TaskCreator, TaskFactory
-from app.schemas.task import TaskCreate
+from app.views.task import TaskCreate
 
 CTX: dict[str, Any] = {"project_id": 1, "column_id": 10, "creator_id": 7, "position": 3}
 

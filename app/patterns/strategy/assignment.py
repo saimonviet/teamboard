@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 from app.core.exceptions import BusinessRuleError
-from app.schemas.statistics import StrategyInfo
+from app.views.statistics import StrategyInfo
 
 
 @dataclass(frozen=True)

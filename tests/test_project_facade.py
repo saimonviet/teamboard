@@ -12,7 +12,7 @@ from app.repositories.board_repository import BoardRepository
 from app.repositories.member_repository import ProjectMemberRepository
 from app.repositories.project_repository import ProjectRepository
 from app.repositories.unit_of_work import UnitOfWork
-from app.schemas.project import ProjectCreate
+from app.views.project import ProjectCreate
 
 
 async def _make_owner(session: AsyncSession) -> User:

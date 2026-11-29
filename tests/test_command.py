@@ -8,7 +8,7 @@ from app.core.exceptions import InvalidTransitionError, NotFoundError, NothingTo
 from app.models import Task, TaskStatus
 from app.patterns.command import CommandHistory, CommandHistoryRegistry, MoveTaskCommand
 from app.patterns.state import TaskLifecycle
-from app.schemas.task import TaskMove, TaskMoveResult
+from app.views.task import TaskMove, TaskMoveResult
 from app.services.task_service import AbstractTaskService
 
 TODO, DOING, REVIEW, DONE = 1, 2, 3, 4  # column_id

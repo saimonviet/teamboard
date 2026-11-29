@@ -13,7 +13,7 @@ execute/undo. Vì service gắn với session của MỘT request, còn undo x�
 
 from abc import ABC, abstractmethod
 
-from app.schemas.task import TaskMoveResult
+from app.views.task import TaskMoveResult
 from app.services.task_service import AbstractTaskService
 
 

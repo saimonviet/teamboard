@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Query
 
-from app.api.deps import NotificationServiceDep
+from app.controllers.dependencies import NotificationServiceDep
 from app.models import Notification
-from app.schemas.notification import MarkAllReadResult, NotificationList, NotificationRead
+from app.views.notification import MarkAllReadResult, NotificationList, NotificationRead
 
 router = APIRouter(prefix="/notifications", tags=["notifications"])
 

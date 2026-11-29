@@ -4,7 +4,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict
 
 from app.models import NotificationType
-from app.schemas.user import UserPublic
+from app.views.user import UserPublic
 
 
 class NotificationRead(BaseModel):

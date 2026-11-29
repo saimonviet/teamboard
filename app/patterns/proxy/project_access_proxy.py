@@ -5,7 +5,7 @@ Pattern: Proxy (Protection Proxy)
 - Proxy: ProjectAccessProxy — cùng interface với Subject; mỗi lời gọi đều kiểm tra vai trò
   của người dùng hiện tại trong dự án, đủ quyền mới chuyển tiếp cho RealSubject.
 Lý do dùng: logic phân quyền nằm tập trung một chỗ, ProjectService không bị trộn code
-kiểm tra quyền, và Router không biết mình đang gọi Proxy (DI trả về AbstractProjectService).
+kiểm tra quyền, và Controller không biết mình đang gọi Proxy (DI trả về AbstractProjectService).
 """
 
 from app.core.exceptions import PermissionDeniedError
@@ -14,7 +14,7 @@ from app.patterns.proxy.access_checker import ProjectAccessChecker
 from app.patterns.proxy.permissions import ProjectPermission
 from app.repositories.member_repository import ProjectMemberRepository
 from app.repositories.project_repository import ProjectRepository
-from app.schemas.project import MemberAdd, MemberRoleUpdate, ProjectUpdate
+from app.views.project import MemberAdd, MemberRoleUpdate, ProjectUpdate
 from app.services.project_service import AbstractProjectService
 
 

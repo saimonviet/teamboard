@@ -1,12 +1,12 @@
-"""Router Board & Task: chỉ nhận request và gọi AbstractTaskService (thực chất là TaskAccessProxy).
+"""Controller Board & Task (MVC): chỉ nhận request và gọi AbstractTaskService (thực chất là TaskAccessProxy).
 Kéo thả / đổi trạng thái đi qua CommandHistory (Invoker) để hoàn tác được."""
 
 from fastapi import APIRouter, status
 
-from app.api.deps import CommandHistoryDep, CurrentUser, GuardedTaskServiceDep
+from app.controllers.dependencies import CommandHistoryDep, CurrentUser, GuardedTaskServiceDep
 from app.patterns.command import MoveTaskCommand
-from app.schemas.comment import CommentCreate, CommentRead
-from app.schemas.task import (
+from app.views.comment import CommentCreate, CommentRead
+from app.views.task import (
     BoardView,
     TaskCreate,
     TaskDetail,

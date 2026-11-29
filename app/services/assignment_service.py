@@ -2,13 +2,13 @@ from abc import ABC, abstractmethod
 
 from app.patterns.strategy.assignment import AssignmentAdvisor, AssignmentContext, Candidate, Recommendation
 from app.repositories.statistics_repository import StatisticsRepository
-from app.schemas.statistics import (
+from app.views.statistics import (
     AssignmentCandidateRead,
     AssignmentSuggestionRead,
     AutoAssignResult,
 )
-from app.schemas.task import TaskUpdate
-from app.schemas.user import UserPublic
+from app.views.task import TaskUpdate
+from app.views.user import UserPublic
 from app.services.task_service import AbstractTaskService
 
 

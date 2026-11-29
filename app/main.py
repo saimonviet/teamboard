@@ -7,8 +7,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.api.error_handlers import register_exception_handlers
-from app.api.router import api_router
+from app.controllers.error_handlers import register_exception_handlers
+from app.controllers.router import api_router
 from app.core.config import get_settings
 from app.core.connection_manager import ConnectionManager
 from app.core.database import SessionLocal, engine

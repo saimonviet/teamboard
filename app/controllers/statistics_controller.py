@@ -1,14 +1,14 @@
-"""Router thống kê & gợi ý phân công — dữ liệu trả về sẵn sàng cho Recharts."""
+"""Controller thống kê & gợi ý phân công (MVC) — View trả về sẵn sàng cho Recharts."""
 
 from fastapi import APIRouter, Query
 
-from app.api.deps import (
+from app.controllers.dependencies import (
     AssignmentAdvisorDep,
     AssignmentServiceDep,
     StatisticsCalculatorDep,
     StatisticsServiceDep,
 )
-from app.schemas.statistics import (
+from app.views.statistics import (
     AssignmentSuggestionRead,
     AutoAssignRequest,
     AutoAssignResult,

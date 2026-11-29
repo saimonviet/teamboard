@@ -2,7 +2,7 @@ from app.core.exceptions import BusinessRuleError
 from app.models import TaskStatus
 from app.models.enums import TASK_STATUS_LABELS
 from app.patterns.command.base import TaskCommand
-from app.schemas.task import TaskMove, TaskMoveResult
+from app.views.task import TaskMove, TaskMoveResult
 from app.services.task_service import AbstractTaskService
 
 

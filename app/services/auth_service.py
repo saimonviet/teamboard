@@ -12,7 +12,7 @@ from app.core.security import (
 from app.models import User
 from app.repositories.unit_of_work import UnitOfWork
 from app.repositories.user_repository import UserRepository
-from app.schemas.auth import TokenResponse, UserRegister
+from app.views.auth import TokenResponse, UserRegister
 
 
 class AuthService:

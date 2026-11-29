@@ -20,7 +20,7 @@ from typing import ClassVar
 from app.core.config import Settings
 from app.core.connection_manager import ConnectionManager
 from app.models import NotificationType
-from app.schemas.notification import NotificationRead
+from app.views.notification import NotificationRead
 
 logger = logging.getLogger(__name__)
 

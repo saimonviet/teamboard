@@ -2,8 +2,8 @@
 
 from fastapi import APIRouter
 
-from app.api.deps import CommandHistoryDep, GuardedTaskServiceDep
-from app.schemas.command import CommandHistoryRead, CommandResponse
+from app.controllers.dependencies import CommandHistoryDep, GuardedTaskServiceDep
+from app.views.command import CommandHistoryRead, CommandResponse
 
 router = APIRouter(prefix="/commands", tags=["commands"])
 

@@ -7,7 +7,7 @@ from app.core.exceptions import NotFoundError
 from app.patterns.proxy.access_checker import ProjectAccessChecker
 from app.patterns.proxy.permissions import ProjectPermission
 from app.repositories.task_repository import TaskRepository
-from app.schemas.statistics import AssignmentSuggestionRead, AutoAssignResult, ChartData, StatisticsDashboard
+from app.views.statistics import AssignmentSuggestionRead, AutoAssignResult, ChartData, StatisticsDashboard
 from app.services.assignment_service import AbstractAssignmentService
 from app.services.statistics_service import AbstractStatisticsService
 

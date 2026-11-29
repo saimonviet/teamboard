@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.schemas.user import UserPublic
+from app.views.user import UserPublic
 
 
 class CommentCreate(BaseModel):

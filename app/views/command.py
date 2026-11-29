@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from app.schemas.task import TaskMoveResult
+from app.views.task import TaskMoveResult
 
 
 class CommandResponse(BaseModel):

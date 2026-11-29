@@ -4,7 +4,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.models import TaskPriority, TaskStatus, TaskType
-from app.schemas.user import UserPublic
+from app.views.user import UserPublic
 
 
 def _as_utc(value: datetime | None) -> datetime | None:

@@ -16,7 +16,7 @@ from app.patterns.strategy import (
     SmtpEmailChannel,
     build_email_channel,
 )
-from app.schemas.notification import NotificationRead
+from app.views.notification import NotificationRead
 
 
 class FakeWebSocket:

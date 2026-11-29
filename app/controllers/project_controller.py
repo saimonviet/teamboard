@@ -1,11 +1,11 @@
-"""Router dự án & thành viên: chỉ nhận request, gọi Facade/Service(Proxy), trả schema — không chứa nghiệp vụ."""
+"""Controller dự án & thành viên (MVC): nhận request, gọi Facade/Service (qua Proxy), trả View — không chứa nghiệp vụ."""
 
 from fastapi import APIRouter, Query, status
 
-from app.api.deps import CurrentUser, GuardedProjectServiceDep, ProjectFacadeDep, ProjectServiceDep
+from app.controllers.dependencies import CurrentUser, GuardedProjectServiceDep, ProjectFacadeDep, ProjectServiceDep
 from app.models import ActivityLog, Project, ProjectMember
-from app.schemas.notification import ActivityRead
-from app.schemas.project import (
+from app.views.notification import ActivityRead
+from app.views.project import (
     MemberAdd,
     MemberRead,
     MemberRoleUpdate,

@@ -2,7 +2,7 @@ from app.core.exceptions import NotFoundError
 from app.models import Notification
 from app.repositories.notification_repository import NotificationRepository
 from app.repositories.unit_of_work import UnitOfWork
-from app.schemas.notification import NotificationList, NotificationRead
+from app.views.notification import NotificationList, NotificationRead
 
 
 class NotificationService:

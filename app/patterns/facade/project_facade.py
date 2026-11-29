@@ -4,8 +4,8 @@ Pattern: Facade
 - Các hệ thống con được che giấu: ProjectRepository (tạo dự án), ProjectMemberRepository
   (gán người tạo làm Owner), BoardRepository (tạo Board + 4 cột mặc định), UnitOfWork (transaction).
 Lý do dùng: tạo dự án là một quy trình nhiều bước, nhiều bảng, phải nguyên tử (lỗi giữa chừng
-thì rollback toàn bộ). Router chỉ gọi một hàm, không cần biết thứ tự hay các thành phần bên trong.
-Sau khi commit, Facade phát event ProjectCreated (Observer) — Router không cần biết.
+thì rollback toàn bộ). Controller chỉ gọi một hàm, không cần biết thứ tự hay các thành phần bên trong.
+Sau khi commit, Facade phát event ProjectCreated (Observer) — Controller không cần biết.
 """
 
 from typing import Final
@@ -18,7 +18,7 @@ from app.repositories.board_repository import BoardRepository
 from app.repositories.member_repository import ProjectMemberRepository
 from app.repositories.project_repository import ProjectRepository
 from app.repositories.unit_of_work import UnitOfWork
-from app.schemas.project import ProjectCreate
+from app.views.project import ProjectCreate
 
 DEFAULT_COLUMNS: Final[tuple[tuple[str, TaskStatus], ...]] = (
     ("To Do", TaskStatus.TODO),

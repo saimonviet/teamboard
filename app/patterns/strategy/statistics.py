@@ -21,7 +21,7 @@ from app.core.exceptions import BusinessRuleError
 from app.models import Task, TaskStatus, TaskType
 from app.models.enums import TASK_STATUS_LABELS, TASK_TYPE_LABELS
 from app.patterns.state import WORKFLOW_ORDER
-from app.schemas.statistics import ChartData, ChartType, SeriesDef, StrategyInfo
+from app.views.statistics import ChartData, ChartType, SeriesDef, StrategyInfo
 
 UNASSIGNED_LABEL = "Chưa giao"
 

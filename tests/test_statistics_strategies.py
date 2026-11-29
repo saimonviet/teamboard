@@ -25,7 +25,7 @@ from app.patterns.strategy.statistics import (
     StatusDistributionStrategy,
 )
 from app.repositories.statistics_repository import StatisticsRepository
-from app.schemas.statistics import ChartData, SeriesDef
+from app.views.statistics import ChartData, SeriesDef
 
 UTC = timezone.utc
 NOW = datetime(2026, 3, 10, 12, 0, tzinfo=UTC)

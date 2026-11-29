@@ -27,8 +27,8 @@ Mỗi mục gồm: vai trò các lớp, sơ đồ lớp (Mermaid), lý do chọn
 | # | Pattern | Lớp chính | Tính năng | Lý do chọn | Test chứng minh |
 |---|---|---|---|---|---|
 | 1 | **Repository** + Unit of Work | `BaseRepository[T]`, `TaskRepository`, `StatisticsRepository`…, `UnitOfWork` | Mọi truy cập DB | Service không viết truy vấn; đổi DB/cách truy vấn không ảnh hưởng nghiệp vụ; repository chỉ `flush`, service quyết định `commit` → một request là một transaction | `test_models.py`, `test_project_facade.py` |
-| 2 | **Facade** | `ProjectFacade` | Tạo dự án kèm Board + 4 cột mặc định + Owner | Quy trình nhiều bước, nhiều bảng, phải nguyên tử; Router chỉ gọi một hàm `create_project()` | `test_project_facade.py` (rollback khi lỗi giữa chừng) |
-| 3 | **Proxy** (Protection) | `ProjectAccessProxy`, `TaskAccessProxy`, `StatisticsAccessProxy`, `AssignmentAccessProxy` | Phân quyền Owner / Manager / Member | Tách "ai được làm" khỏi "làm thế nào"; bảng quyền nằm một chỗ; Router nhận interface nên không biết đang gọi Proxy | `test_project_access_proxy.py` (ma trận 4 vai trò × 9 hành động, RealSubject không được gọi khi bị từ chối) |
+| 2 | **Facade** | `ProjectFacade` | Tạo dự án kèm Board + 4 cột mặc định + Owner | Quy trình nhiều bước, nhiều bảng, phải nguyên tử; Controller chỉ gọi một hàm `create_project()` | `test_project_facade.py` (rollback khi lỗi giữa chừng) |
+| 3 | **Proxy** (Protection) | `ProjectAccessProxy`, `TaskAccessProxy`, `StatisticsAccessProxy`, `AssignmentAccessProxy` | Phân quyền Owner / Manager / Member | Tách "ai được làm" khỏi "làm thế nào"; bảng quyền nằm một chỗ; Controller nhận interface nên không biết đang gọi Proxy | `test_project_access_proxy.py` (ma trận 4 vai trò × 9 hành động, RealSubject không được gọi khi bị từ chối) |
 | 4 | **Factory** | `TaskFactory`, `FeatureTaskCreator`, `BugTaskCreator`, `StoryTaskCreator` | Tạo task theo loại Feature / Bug / Story | Mỗi loại có quy tắc riêng (ưu tiên mặc định, loại cha hợp lệ, mô tả bắt buộc); thêm loại mới không sửa Service (Open/Closed) | `test_task_factory.py` |
 | 5 | **Composite** | `TaskComponent`, `TaskLeaf`, `TaskComposite` | Task cha/con, % tiến độ task cha | Cây nhiều cấp; client gọi `progress()` như nhau cho lá và cây | `test_task_composite.py` |
 | 6 | **State** | `TaskLifecycle`, `TodoState`, `InProgressState`, `ReviewState`, `DoneState` | Vòng đời task, chặn chuyển trạng thái sai | Quy tắc nằm trong từng lớp trạng thái thay vì if/elif rải rác; thêm trạng thái = thêm lớp | `test_task_state.py` (đủ 12 cặp chuyển) |
@@ -104,11 +104,11 @@ classDiagram
 |---|---|---|
 | Facade | `ProjectFacade` | `app/patterns/facade/project_facade.py` |
 | Hệ thống con | `ProjectRepository`, `ProjectMemberRepository`, `BoardRepository`, `UnitOfWork`, `EventBus` | |
-| Client | Router `POST /api/projects` | `app/api/projects.py` |
+| Client | Controller `POST /api/projects` | `app/controllers/project_controller.py` |
 
 ```mermaid
 classDiagram
-    class ProjectsRouter {
+    class ProjectController {
         +create_project(data, current_user)
     }
     class ProjectFacade {
@@ -133,7 +133,7 @@ classDiagram
         +publish(event)
     }
 
-    ProjectsRouter --> ProjectFacade : một lời gọi duy nhất
+    ProjectController --> ProjectFacade : một lời gọi duy nhất
     ProjectFacade --> ProjectRepository : 1. tạo Project
     ProjectFacade --> ProjectMemberRepository : 2. thêm Owner
     ProjectFacade --> BoardRepository : 3. Board + 4 cột
@@ -141,7 +141,7 @@ classDiagram
     ProjectFacade --> EventBus : 5. phát ProjectCreated
 ```
 
-**Lý do chọn.** Tạo dự án gồm 4 bước trên 4 bảng (`projects`, `project_members`, `boards`, `board_columns`) và phải **nguyên tử**: lỗi ở bước nào cũng phải hủy toàn bộ. Facade che giấu thứ tự, các thành phần và transaction; Router chỉ gọi `create_project()`. Danh sách cột mặc định `To Do / In Progress / Review / Done` nằm trong Facade.
+**Lý do chọn.** Tạo dự án gồm 4 bước trên 4 bảng (`projects`, `project_members`, `boards`, `board_columns`) và phải **nguyên tử**: lỗi ở bước nào cũng phải hủy toàn bộ. Facade che giấu thứ tự, các thành phần và transaction; Controller chỉ gọi `create_project()`. Danh sách cột mặc định `To Do / In Progress / Review / Done` nằm trong Facade.
 
 **Test.** `test_create_project_rolls_back_everything_on_failure` giả lập lỗi ở bước tạo board → không còn Project hay ProjectMember nào trong DB.
 
@@ -194,7 +194,7 @@ classDiagram
         MOVE_TASK
         COMMENT_TASK
     }
-    class TasksRouter {
+    class TaskController {
         +move_task(task_id, data, service)
     }
 
@@ -203,7 +203,7 @@ classDiagram
     TaskAccessProxy o-- TaskService : ủy quyền khi đủ quyền
     TaskAccessProxy --> ProjectAccessChecker
     ProjectAccessChecker ..> ProjectPermission : ROLE_PERMISSIONS
-    TasksRouter --> AbstractTaskService : DI trả về Proxy
+    TaskController --> AbstractTaskService : DI trả về Proxy
 ```
 
 Bảng quyền (`app/patterns/proxy/permissions.py`):
@@ -215,7 +215,7 @@ Bảng quyền (`app/patterns/proxy/permissions.py`):
 | Sửa dự án, mời / xóa thành viên thường, xóa task | ✓ | ✓ | |
 | Đổi vai trò, mời Manager, xóa dự án | ✓ | | |
 
-**Lý do chọn.** Proxy có **cùng interface** với service thật nên Router không biết mình đang gọi Proxy — DI (`app/api/deps.py`) trả về kiểu `AbstractTaskService`. Phân chia trách nhiệm:
+**Lý do chọn.** Proxy có **cùng interface** với service thật nên Controller không biết mình đang gọi Proxy — DI (`app/controllers/dependencies.py`) trả về kiểu `AbstractTaskService`. Phân chia trách nhiệm:
 - **Proxy**: quy tắc theo *vai trò* → 403 (vd: Member không được xóa task).
 - **Service**: ràng buộc *dữ liệu* đúng với mọi người gọi → 400/404/409 (vd: không xóa được Owner, không thêm trùng thành viên).
 
@@ -410,7 +410,7 @@ stateDiagram-v2
 | Concrete Command | `MoveTaskCommand` | `move_task_command.py` |
 | Receiver | `AbstractTaskService` (thực tế: `TaskAccessProxy` → `TaskService`) | `app/services/task_service.py` |
 | Invoker | `CommandHistory` (mỗi người dùng một bản), `CommandHistoryRegistry` | `history.py` |
-| Client | Router `POST /tasks/{id}/move`, `/status`, `/commands/undo`, `/commands/redo` | `app/api/tasks.py`, `commands.py` |
+| Client | Controller `POST /tasks/{id}/move`, `/status`, `/commands/undo`, `/commands/redo` | `app/controllers/task_controller.py`, `command_controller.py` |
 
 ```mermaid
 classDiagram
@@ -764,4 +764,4 @@ classDiagram
 | **Proxy + Command** | Receiver của command là Proxy → mỗi lần hoàn tác vẫn bị kiểm tra quyền (member bị xóa khỏi dự án thì hoàn tác nhận 403). |
 | **Observer + Strategy** | `NotificationHandler` (Observer) tạo thông báo rồi giao cho `NotificationDispatcher` chọn kênh gửi (Strategy). |
 | **Strategy + Proxy + Observer** | Tự động phân công: Proxy kiểm tra quyền → Strategy chọn người → `TaskService` giao việc → Observer gửi thông báo realtime. |
-| **Facade + Observer** | `ProjectFacade` phát `ProjectCreated` sau khi commit; Router không cần biết. |
+| **Facade + Observer** | `ProjectFacade` phát `ProjectCreated` sau khi commit; Controller không cần biết. |

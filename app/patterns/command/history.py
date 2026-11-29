@@ -3,7 +3,7 @@ from collections import deque
 
 from app.core.exceptions import NotFoundError, NothingToUndoError
 from app.patterns.command.base import TaskCommand
-from app.schemas.task import TaskMoveResult
+from app.views.task import TaskMoveResult
 from app.services.task_service import AbstractTaskService
 
 

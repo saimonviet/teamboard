@@ -4,7 +4,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 from app.models import ProjectMember, ProjectRole, TaskStatus
-from app.schemas.user import UserPublic
+from app.views.user import UserPublic
 
 
 # ---------- Input ----------

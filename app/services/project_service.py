@@ -3,7 +3,7 @@ Pattern: Proxy — phần "Subject" và "RealSubject"
 - AbstractProjectService (Subject): interface chung cho các thao tác trong phạm vi một dự án.
 - ProjectService (RealSubject): làm nghiệp vụ thật, KHÔNG kiểm tra vai trò.
 - ProjectAccessProxy (Proxy, ở app/patterns/proxy): cùng interface, kiểm tra quyền rồi mới ủy quyền cho ProjectService.
-Lý do: tách "ai được làm" khỏi "làm như thế nào"; Router chỉ biết AbstractProjectService.
+Lý do: tách "ai được làm" khỏi "làm như thế nào"; Controller chỉ biết AbstractProjectService.
 
 ProjectService vẫn giữ các ràng buộc DỮ LIỆU (không xóa chủ dự án, không trùng thành viên...)
 vì chúng đúng với mọi người gọi, kể cả khi không đi qua Proxy.
@@ -20,7 +20,7 @@ from app.repositories.member_repository import ProjectMemberRepository
 from app.repositories.project_repository import ProjectRepository
 from app.repositories.unit_of_work import UnitOfWork
 from app.repositories.user_repository import UserRepository
-from app.schemas.project import MemberAdd, MemberRoleUpdate, ProjectUpdate
+from app.views.project import MemberAdd, MemberRoleUpdate, ProjectUpdate
 
 
 class AbstractProjectService(ABC):

@@ -21,7 +21,7 @@ from typing import ClassVar
 
 from app.core.exceptions import BusinessRuleError
 from app.models import Task, TaskPriority, TaskStatus, TaskType
-from app.schemas.task import TaskCreate
+from app.views.task import TaskCreate
 
 
 class TaskCreator(ABC):

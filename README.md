@@ -2,7 +2,7 @@
 
 Đồ án môn Kiến trúc phần mềm: website giúp một nhóm tạo dự án, chia nhỏ công việc, giao cho thành viên,
 theo dõi tiến độ trên bảng Kanban, nhận thông báo realtime và xem thống kê.
-Trọng tâm của đồ án là **kiến trúc phân lớp** và **9 Design Pattern**, mỗi pattern gắn với một tính năng thật.
+Trọng tâm của đồ án là **kiến trúc MVC** (kèm tầng Service / Repository) và **9 Design Pattern**, mỗi pattern gắn với một tính năng thật.
 
 | Tài liệu | Nội dung |
 |---|---|
@@ -54,55 +54,43 @@ Trọng tâm của đồ án là **kiến trúc phân lớp** và **9 Design Pat
 
 ## 3. Kiến trúc
 
-Kiến trúc phân lớp: **Router / WebSocket → Service → Repository → Database**.
+Hệ thống theo mô hình **MVC kèm tầng Service** (MVC + Service):
+
+| Thành phần | Vị trí | Vai trò |
+|---|---|---|
+| **Model** | `app/models/` + `app/services/`, `app/repositories/`, `app/patterns/`, `app/events/` | Entity SQLAlchemy, nghiệp vụ (Service), truy cập DB (Repository), 9 Design Pattern, domain event |
+| **View** | `app/views/` (+ giao diện React trong `frontend/`) | Schema Pydantic định dạng dữ liệu vào / ra và presenter dựng view model; React hiển thị các View này cho người dùng |
+| **Controller** | `app/controllers/*_controller.py` | Endpoint FastAPI: nhận request, gọi Model qua Dependency Injection, trả View |
+
+Luồng một request: **Controller → (Proxy) → Service → Repository → Database**, kết quả được Controller trả về dưới dạng **View**.
 Service phát **Domain Event** qua `EventBus`; các handler (thông báo, nhật ký) tự lắng nghe, nên các module không gọi trực tiếp nhau.
 
 ```mermaid
 flowchart TB
-    subgraph FE["Frontend (React)"]
-        UI["Trang: Board, Chi tiết task,<br/>Thành viên, Nhật ký, Thống kê"]
-        WSC["NotificationContext<br/>(WebSocket client)"]
-    end
+    UI["<b>Giao diện React</b> — frontend/<br/>Board, Chi tiết task, Thống kê, Thông báo"]
+    C["<b>CONTROLLER</b> — app/controllers/<br/>*_controller.py (REST), realtime_controller.py (WebSocket)<br/>dependencies.py lắp ráp Service qua DI"]
+    V["<b>VIEW</b> — app/views/<br/>Schema Pydantic request / response<br/>task_presenter.py dựng view model"]
+    PX["<b>MODEL</b> — Proxy kiểm tra quyền<br/>app/patterns/proxy/"]
+    SV["<b>MODEL</b> — Services + ProjectFacade<br/>app/services/ · dùng Factory, Composite, State, Command, Strategy"]
+    BUS["<b>MODEL</b> — EventBus + handlers<br/>app/events/ · thông báo, nhật ký"]
+    RP["<b>MODEL</b> — Repositories + UnitOfWork<br/>app/repositories/ → Entity app/models/"]
+    DB[("PostgreSQL / SQLite")]
 
-    subgraph API["Tầng API (app/api)"]
-        RT["Routers REST"]
-        WSE["WebSocket /api/ws"]
-        DI["deps.py<br/>Dependency Injection"]
-    end
-
-    subgraph SVC["Tầng nghiệp vụ"]
-        PX["Proxy<br/>(kiểm tra quyền)"]
-        SV["Services + ProjectFacade"]
-        PT["Patterns: Factory, Composite,<br/>State, Command, Strategy"]
-    end
-
-    subgraph EV["Sự kiện (app/events)"]
-        BUS["EventBus"]
-        NH["NotificationHandler"]
-        AL["ActivityLogHandler"]
-    end
-
-    subgraph DATA["Tầng dữ liệu"]
-        RP["Repositories + UnitOfWork"]
-        DB[("PostgreSQL / SQLite")]
-    end
-
-    UI -->|HTTP JSON| RT
-    WSC <-->|JWT qua query string| WSE
-    RT --> DI --> PX --> SV
-    SV --> PT
-    SV --> RP --> DB
-    SV -->|publish sau commit| BUS
-    BUS --> NH
-    BUS --> AL
-    NH --> RP
-    AL --> RP
-    NH -->|InAppChannel| WSE
+    UI -->|"HTTP JSON / WebSocket (JWT)"| C
+    C -->|"kiểm tra đầu vào, định dạng kết quả"| V
+    C -->|"gọi qua DI"| PX --> SV --> RP --> DB
+    SV -->|"publish sau commit"| BUS
+    BUS -.->|"đẩy thông báo realtime"| C
 ```
+
+Vì sao vẫn giữ Service và Repository bên trong phần Model? MVC thuần dồn nghiệp vụ và truy vấn vào Model
+(dễ thành "fat model"). Tách thêm Service (nghiệp vụ) và Repository (truy cập DB) giữ Controller mỏng, giữ đủ
+9 Design Pattern và đúng yêu cầu "Service không truy vấn DB trực tiếp mà đi qua Repository".
 
 Nguyên tắc:
 
-- **Router không chứa nghiệp vụ**: chỉ nhận request, gọi service qua DI, trả schema.
+- **Controller không chứa nghiệp vụ**: chỉ nhận request, gọi Service qua DI, trả View.
+- **View chỉ định dạng dữ liệu**: không truy vấn DB, không chứa quy tắc nghiệp vụ.
 - **Service không truy vấn DB trực tiếp**: đi qua Repository; commit qua `UnitOfWork`.
 - **Phân quyền ở Proxy** (cùng interface với service thật); ràng buộc dữ liệu ở Service.
 - **Event phát sau khi commit**; handler lỗi không làm hỏng request.
@@ -115,12 +103,14 @@ Nguyên tắc:
 KTPM/
 ├── app/
 │   ├── main.py                  # create_app(): middleware, router, EventBus, lịch sử command
-│   ├── api/                     # Routers REST, WebSocket, deps.py (DI), error_handlers.py
-│   ├── services/                # Nghiệp vụ: auth, project, task, notification, statistics, assignment
-│   ├── repositories/            # Repository cho từng entity + UnitOfWork + truy vấn thống kê
-│   ├── models/                  # SQLAlchemy entities + enums
-│   ├── schemas/                 # Pydantic schemas (request / response)
-│   ├── events/                  # Domain events, handlers (thông báo, nhật ký), lắp ráp EventBus
+│   ├── controllers/             # CONTROLLER: *_controller.py (REST + WebSocket), dependencies.py (DI),
+│   │                            #   router.py, error_handlers.py
+│   ├── views/                   # VIEW: schema Pydantic (request / response) + task_presenter.py
+│   ├── models/                  # MODEL: SQLAlchemy entities + enums
+│   ├── services/                # MODEL – nghiệp vụ: auth, project, task, notification, statistics,
+│   │                            #   assignment, deadline_reminder
+│   ├── repositories/            # MODEL – truy cập DB: Repository từng entity + UnitOfWork + thống kê
+│   ├── events/                  # MODEL – domain events, handlers (thông báo, nhật ký), lắp ráp EventBus
 │   ├── patterns/
 │   │   ├── observer/            # EventBus
 │   │   ├── state/               # TaskLifecycle + 4 State

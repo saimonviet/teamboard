@@ -28,7 +28,7 @@ from app.repositories.comment_repository import CommentRepository
 from app.repositories.member_repository import ProjectMemberRepository
 from app.repositories.task_repository import TaskRepository
 from app.repositories.unit_of_work import UnitOfWork
-from app.schemas.task import TaskUpdate
+from app.views.task import TaskUpdate
 from app.services.deadline_reminder import DeadlineReminderScheduler, DeadlineReminderService
 from app.services.task_service import TaskService
 

@@ -4,7 +4,7 @@ from datetime import datetime
 
 from app.patterns.strategy.statistics import StatisticsCalculator, StatisticsContext
 from app.repositories.statistics_repository import StatisticsRepository
-from app.schemas.statistics import ChartData, StatisticsDashboard
+from app.views.statistics import ChartData, StatisticsDashboard
 
 
 class AbstractStatisticsService(ABC):

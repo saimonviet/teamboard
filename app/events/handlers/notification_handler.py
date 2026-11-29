@@ -23,7 +23,7 @@ from app.patterns.observer import EventBus
 from app.patterns.strategy import NotificationDispatcher, NotificationMessage
 from app.repositories.notification_repository import NotificationRepository
 from app.repositories.user_repository import UserRepository
-from app.schemas.notification import NotificationRead
+from app.views.notification import NotificationRead
 
 
 class NotificationHandler:

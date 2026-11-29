@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
 from app.core.database import get_db
-from app.schemas.health import HealthResponse
+from app.views.health import HealthResponse
 
 router = APIRouter(tags=["health"])
 

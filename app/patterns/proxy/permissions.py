@@ -1,7 +1,7 @@
 """Bảng phân quyền theo vai trò trong dự án — nguồn sự thật duy nhất cho các Proxy.
 
 Muốn đổi chính sách (vd: cho Member xóa task) chỉ cần sửa bảng ROLE_PERMISSIONS,
-không phải sửa Service hay Router.
+không phải sửa Service hay Controller.
 """
 
 from enum import StrEnum

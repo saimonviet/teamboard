@@ -10,8 +10,8 @@ from app.models import TaskStatus
 from app.patterns.proxy.access_checker import ProjectAccessChecker
 from app.patterns.proxy.permissions import ProjectPermission
 from app.repositories.task_repository import TaskRepository
-from app.schemas.comment import CommentCreate, CommentRead
-from app.schemas.task import (
+from app.views.comment import CommentCreate, CommentRead
+from app.views.task import (
     BoardView,
     TaskCreate,
     TaskDetail,

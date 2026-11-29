@@ -1,4 +1,4 @@
-"""Chuyển Task entity + TaskComponent (Composite) thành các schema trả về cho client."""
+"""View (MVC) — presenter: chuyển Task entity + TaskComponent (Composite) thành view model trả về client."""
 
 from collections import defaultdict
 from collections.abc import Sequence
@@ -6,8 +6,8 @@ from collections.abc import Sequence
 from app.models import Board, Task
 from app.patterns.composite import TaskComponent
 from app.patterns.state import TaskLifecycle
-from app.schemas.task import BoardColumnView, BoardView, TaskCard, TaskDetail, TaskNode
-from app.schemas.user import UserPublic
+from app.views.task import BoardColumnView, BoardView, TaskCard, TaskDetail, TaskNode
+from app.views.user import UserPublic
 
 
 def _round(value: float) -> float:

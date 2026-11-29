@@ -6,7 +6,7 @@ Client có thể gửi "ping" để giữ kết nối, server trả "pong".
 
 from fastapi import APIRouter, Query, WebSocket, WebSocketDisconnect, status
 
-from app.api.deps import authenticate_websocket, get_connection_manager
+from app.controllers.dependencies import authenticate_websocket, get_connection_manager
 from app.core.exceptions import AuthenticationError
 
 router = APIRouter(tags=["realtime"])

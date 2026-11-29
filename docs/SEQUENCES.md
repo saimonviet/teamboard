@@ -8,7 +8,7 @@ Hai luồng chính cho thấy nhiều pattern phối hợp trong một thao tác
 Kèm theo là [luồng hoàn tác](#3-hoàn-tác-lần-kéo-thả-gần-nhất) để minh họa `undo()` của Command.
 
 > Tên participant khớp với lớp trong mã nguồn. Mũi tên nét đứt là kết quả trả về hoặc lỗi được ném ngược lên
-> (lỗi nghiệp vụ được `app/api/error_handlers.py` chuyển thành JSON `{"error": {code, message, details}}`).
+> (lỗi nghiệp vụ được `app/controllers/error_handlers.py` chuyển thành JSON `{"error": {code, message, details}}`).
 
 ---
 
@@ -21,7 +21,7 @@ sequenceDiagram
     autonumber
     actor U as Người dùng
     participant FE as BoardPage<br/>(React + dnd-kit)
-    participant R as Router<br/>POST /tasks/{id}/move
+    participant R as Controller<br/>POST /tasks/{id}/move
     participant H as CommandHistory<br/>(Invoker, của user)
     participant C as MoveTaskCommand
     participant P as TaskAccessProxy
@@ -99,7 +99,7 @@ sequenceDiagram
     autonumber
     actor A as Owner A
     participant FA as TaskDetailModal<br/>(trình duyệt A)
-    participant R as Router<br/>PATCH /tasks/{id}
+    participant R as Controller<br/>PATCH /tasks/{id}
     participant P as TaskAccessProxy
     participant S as TaskService
     participant DB as Repository<br/>+ UnitOfWork
@@ -175,7 +175,7 @@ sequenceDiagram
     autonumber
     actor U as Người dùng
     participant FE as BoardPage
-    participant R as Router<br/>POST /commands/undo
+    participant R as Controller<br/>POST /commands/undo
     participant H as CommandHistory
     participant C as MoveTaskCommand
     participant P as TaskAccessProxy

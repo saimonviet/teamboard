@@ -175,7 +175,7 @@ def get_project_access_proxy(
     member_repo: MemberRepoDep,
     current_user: CurrentUser,
 ) -> AbstractProjectService:
-    """Router nhận AbstractProjectService — thực chất là Proxy bọc ProjectService."""
+    """Controller nhận AbstractProjectService — thực chất là Proxy bọc ProjectService."""
     return ProjectAccessProxy(service, project_repo, member_repo, current_user)
 
 

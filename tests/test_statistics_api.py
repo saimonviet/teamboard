@@ -8,7 +8,7 @@ import pytest
 from fastapi import FastAPI
 from httpx import AsyncClient
 
-from app.api.deps import get_clock
+from app.controllers.dependencies import get_clock
 from tests.conftest import AuthUser, RegisterUser
 
 
