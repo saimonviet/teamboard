@@ -1,4 +1,4 @@
-"""Exception nghiệp vụ tùy chỉnh. Mỗi lớp gắn sẵn mã HTTP; handler ở app/api/error_handlers.py chuyển thành JSON."""
+"""Exception nghiệp vụ tùy chỉnh. Mỗi lớp gắn sẵn mã HTTP; handler ở app/controllers/error_handlers.py chuyển thành JSON."""
 
 from typing import Any
 
